@@ -281,3 +281,10 @@
   optSound.addEventListener("change", function () { if (alarming && !optSound.checked) stopSiren(); });
   optVibrate.addEventListener("change", function () { if (alarming && !optVibrate.checked) stopVibrate(); });
 })();
+
+// Registra o service worker (necessário para instalar como app e usar offline)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
