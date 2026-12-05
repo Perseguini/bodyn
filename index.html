@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Alerta de Fila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Alerta <span class="accent">de Fila</span></h1>
+        <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">Parado</span></span>
+      </header>
+
+      <!-- Camera -->
+      <div class="stage" id="stage">
+        <video id="cam" playsinline muted autoplay></video>
+        <div class="no-cam" id="noCam">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c9ced8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <p id="noCamText">Toque em <b>“Ligar câmera”</b> e aponte o celular para o caminhão da frente.</p>
+          <p class="small">A câmera fica ligada só neste aparelho — nada é gravado nem enviado.</p>
+        </div>
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <span class="stage-tag">Monitorando · referência salva às <b id="refTime">--:--</b></span>
+      </div>
+
+      <button class="btn-arm" id="btnCamera" type="button">Ligar câmera</button>
+      <button class="btn-arm" id="btnArm" type="button" style="display:none;">Ativar monitoramento</button>
+
+      <!-- Movement meter -->
+      <section class="meter-card" aria-label="Nível de movimento">
+        <div class="meter-head">
+          <label for="meterFill">Movimento na imagem</label>
+          <span class="meter-value"><span id="meterNum">0</span><small> / 100</small></span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+          <div class="meter-mark" id="meterMark" style="left:30%"></div>
+        </div>
+        <p class="meter-note">A marca âmbar na barra é o ponto do alarme. Se o movimento passar dela por alguns instantes, o alarme dispara. Use o medidor para conferir se o caminhão da frente está bem enquadrado.</p>
+      </section>
+
+      <!-- Controls -->
+      <section class="controls">
+        <h2>Sensibilidade</h2>
+        <input type="range" id="sens" min="1" max="10" step="1" value="6" aria-label="Sensibilidade do alerta" />
+        <div class="sens-row"><span>Só movimento grande</span><span>Até movimento pequeno</span></div>
+        <p class="sens-desc" id="sensDesc"></p>
+
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="optSound" checked /> Som do alarme</label>
+          <label class="toggle"><input type="checkbox" id="optVibrate" checked /> Vibrar</label>
+        </div>
+        <button class="btn-test" id="btnTest" type="button">Testar o alarme</button>
+      </section>
+
+      <!-- Tips -->
+      <section class="tips">
+        <h2>Como usar na fila</h2>
+        <ol>
+          <li><b>Fixe o celular no painel</b> (suporte firme), com a câmera traseira apontando para o caminhão da frente, ocupando boa parte da imagem.</li>
+          <li>Toque em <b>Ligar câmera</b>, confira o enquadramento e depois em <b>Ativar monitoramento</b>. Pronto — pode descansar.</li>
+          <li>Quando o caminhão da frente andar, a imagem muda e o alarme toca alto, vibra e pisca a tela até você tocar em <b>Parar</b>.</li>
+          <li>Ao parar o alarme, o monitoramento já volta sozinho com uma nova referência da posição atual.</li>
+        </ol>
+        <div class="warn">
+          <b>Fique atento:</b> deixe o celular <b>no carregador</b> (a câmera gasta bateria) e não feche esta página. O alerta funciona melhor com o caminhão bem visível; à noite, a luz do farol e da lanterna ajuda. Trepidação forte do caminhão parado pode mexer a imagem — se disparar sem andar, diminua a sensibilidade.
+        </div>
+      </section>
+    </div>
+
+    <!-- Alarm overlay -->
+    <div class="alarm-overlay" id="alarmOverlay" role="alertdialog" aria-label="Alarme: a fila andou">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <p class="big">A fila andou!</p>
+      <p>O caminhão da frente se moveu.</p>
+      <button class="btn-stop" id="btnStop" type="button">Parar alarme</button>
+    </div>
+
+    <canvas id="work" width="128" height="96" style="display:none;"></canvas>
+
+    <script src="script.js"></script>
+  </body>
+</html>
